@@ -48,6 +48,7 @@ in
         modules.homeManager.terminal-personal
         modules.homeManager.neovim-personal
         modules.homeManager.tmux-personal
+        modules.homeManager.telegram
         modules.homeManager.zen
         modules.homeManager.karabiner
         modules.homeManager.hyprland
@@ -186,7 +187,6 @@ in
             protonmail-desktop
             signal-desktop
             spotify
-            telegram-desktop
           ]
           ++ lib.optionals (cfg.enableExtras && pkgs.stdenv.hostPlatform.isLinux) [
             figma-linux

@@ -32,6 +32,7 @@ in
         modules.nixos.remote-unlock
         modules.nixos.system-packages
         modules.nixos.hyprland
+        modules.nixos.telegram
       ];
 
       networking = {

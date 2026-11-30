@@ -18,6 +18,7 @@ in
 
       imports = [
         modules.darwin.system-packages
+        modules.darwin.telegram
         modules.darwin.zen
         modules.darwin.karabiner
       ];
