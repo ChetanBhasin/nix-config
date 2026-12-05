@@ -992,7 +992,7 @@ muted red labels, quiet pane borders and a single-line stock-tmux fallback.
 - Every pane reserves a one-cell frame, creating a slight gutter; inactive frames remain blank so focus stays dominant
 - The centered border label uses the pane title, with the current directory shown in a subdued color when width permits
 - The muted-gold chip contains only the session name; SSH uses a separate blue badge and places the remote host on the right
-- Full frames use the tmux implementation from upstream PR #5433 plus a small rounded-corner patch; overriding `cb.tmux.package` with stock tmux gracefully falls back to heavy joined dividers
+- Full frames and rounded corners use upstream tmux support, including PR #5433; overriding `cb.tmux.package` with stock tmux gracefully falls back to heavy joined dividers
 
 > After applying this package change, preserve any needed sessions and run `tmux kill-server` before starting tmux again. Reloading the configuration cannot replace an already-running stock tmux server.
 

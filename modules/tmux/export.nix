@@ -70,8 +70,8 @@ in
           default = tmuxPackage;
           defaultText = lib.literalExpression "tmuxPackage";
           description = ''
-            Tmux package to install. The default pins upstream PR #5433 for full
-            per-pane frames and carries a small rounded-corner patch.
+            Tmux package to install. The default pins an upstream build with
+            full per-pane frames from PR #5433 and rounded pane borders.
           '';
         };
 

@@ -297,7 +297,7 @@ Modern tmux configuration with session management, FZF integration, and the Berr
 | `cb.tmux.extraConfig` | string | `""` | Additional tmux configuration |
 | `cb.tmux.extraPlugins` | list of packages | `[]` | Additional tmux plugins |
 
-The default package pins tmux commit `fe8f9ff` from upstream PR [#5433](https://github.com/tmux/tmux/pull/5433) until the feature reaches a release. Set `cb.tmux.package = pkgs.tmux` to stay on stock tmux; the configuration will load normally but use heavy joined pane dividers instead of full rounded frames.
+The default package pins upstream tmux commit `3da6251`, which includes PR [#5433](https://github.com/tmux/tmux/pull/5433) and rounded pane borders, until the features reach a release. Set `cb.tmux.package = pkgs.tmux` to stay on stock tmux; the configuration will load normally but use heavy joined pane dividers instead of full rounded frames.
 
 #### Example
 
