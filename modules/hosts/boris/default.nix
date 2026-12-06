@@ -232,7 +232,7 @@ in
               })
             ];
             sessionVariables = {
-              BROWSER = "firefox";
+              BROWSER = "zen";
               TERMINAL = "alacritty";
             };
           };

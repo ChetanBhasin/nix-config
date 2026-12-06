@@ -49,6 +49,7 @@
       };
       programs.zed-editor = {
         enable = true;
+        package = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin null;
         # Keep Zed's writable JSONC settings, including font preferences, app-owned.
         userSettings = lib.mkForce { };
       };

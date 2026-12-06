@@ -105,13 +105,6 @@ in
             slackOfficialCli
             slackTui
 
-            # Cross-platform desktop applications
-            firefox
-            google-chrome
-            lens
-            obsidian
-            slack
-
             # User shell and terminal utilities
             zsh-completions
             carapace
@@ -181,14 +174,14 @@ in
             ngrok
             flyctl
             nodenv
+          ]
+          ++ lib.optionals (cfg.enableExtras && pkgs.stdenv.hostPlatform.isLinux) [
             discord
             proton-pass
             proton-vpn
             protonmail-desktop
             signal-desktop
             spotify
-          ]
-          ++ lib.optionals (cfg.enableExtras && pkgs.stdenv.hostPlatform.isLinux) [
             figma-linux
             ticktick
             yubioath-flutter
@@ -197,10 +190,13 @@ in
             # Darwin-specific packages that need special handling
             pam-reattach
             libiconv
-            vlc-bin
           ]
           ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
-            # Linux-specific packages
+            # Desktop applications use Homebrew casks on Darwin.
+            google-chrome
+            lens
+            obsidian
+            slack
             systemd
             vlc
             openlogi

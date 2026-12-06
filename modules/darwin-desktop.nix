@@ -28,12 +28,6 @@ in
         enableExtras = lib.mkEnableOption "enable extra macOS applications";
         enableProf = lib.mkEnableOption "enable professional macOS applications";
 
-        extraBrews = lib.mkOption {
-          type = types.listOf types.str;
-          default = [ ];
-          description = "Additional Homebrew formulae for this host";
-        };
-
         extraCasks = lib.mkOption {
           type = types.listOf types.str;
           default = [ ];
@@ -49,7 +43,7 @@ in
         environment.variables = {
           EDITOR = "nvim";
           VISUAL = "nvim";
-          BROWSER = "firefox";
+          BROWSER = "open";
           TERMINAL = "alacritty";
         };
 
@@ -251,16 +245,26 @@ in
             extraFlags = [ "--force-cleanup" ];
           };
 
-          brews = cfg.extraBrews;
-
-          # Base casks (all hosts)
+          # GUI applications use casks; Codex is the explicit CLI exception.
           casks = [
+            "google-chrome"
+            "lens"
+            "obsidian"
+            "slack"
+            "vlc"
+            "zed"
             "tailscale-app"
             "codex"
             "postico"
           ]
           ++ lib.optionals cfg.enableProf [ "thunderbird" ]
           ++ lib.optionals cfg.enableExtras [
+            "discord"
+            "proton-pass"
+            "protonvpn"
+            "proton-mail"
+            "signal"
+            "spotify"
             "ticktick"
             "yubico-authenticator"
             "proton-drive"

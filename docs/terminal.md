@@ -331,6 +331,11 @@ Alacritty is configured as a **modern, GPU-accelerated terminal emulator** with:
 - **Option as Alt**: Left option key works as Alt for terminal apps
 - **Copy on select**: Automatic clipboard integration
 
+macOS GUI applications use Homebrew casks while Nix supplies CLI tools and
+Home Manager configuration. Codex CLI also uses a cask on macOS. Alacritty remains
+Nix-managed because its Homebrew cask is disabled; the Darwin activation still
+copies and signs its app bundle.
+
 #### **Developer Features**
 - **Tmux integration**: Super+1-9 switches tmux windows directly (Super = Cmd on macOS, Ctrl+Shift on Linux)
 - **Theme support**: Uses alacritty-theme package for easy theming
@@ -565,8 +570,9 @@ when its binary changes, requiring a new grant.
 
 Home Manager's app-copy preflight is disabled because it resets all App
 Management grants on any write failure, including ordinary ownership errors.
-The actual copy still requires macOS permission. If rsync reports permission
-errors, check ownership of the affected app:
+The actual copy still requires macOS permission. During migration, it also
+removes the old Home Manager copies of apps now installed by Homebrew. If rsync
+reports permission errors, check ownership of the affected old copy:
 
 ```bash
 ls -ld "$HOME/Applications/Home Manager Apps/Signal.app"

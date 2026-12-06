@@ -8,6 +8,7 @@
     }:
     with lib;
     let
+      # Homebrew's Alacritty cask is disabled for failing Gatekeeper checks.
       # Team whose Developer ID Application certificate re-signs Alacritty.
       signingTeam = "5C469GAA4P";
       alacrittyApp = "${pkgs.alacritty}/Applications/Alacritty.app";

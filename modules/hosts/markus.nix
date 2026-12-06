@@ -9,11 +9,9 @@ in
       enableSudoTouch = true;
       enableExtras = true;
       enableProf = false;
-
-      extraBrews = [
-        "octopusdeploy/taps/octopus-cli"
-      ];
     };
+
+    environment.systemPackages = [ (pkgs.callPackage ../../packages/octopus-cli.nix { }) ];
 
     # Force U.S. keyboard layout so ~ is produced directly instead of as a dead key
     system.defaults.CustomUserPreferences."com.apple.HIToolbox" = {

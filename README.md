@@ -6,6 +6,16 @@
 
 A comprehensive Nix configuration for reproducible development environments across macOS and Linux systems. This repository includes configurations for commonly used systems including personal laptops and server setups.
 
+Nix manages system configuration, CLI tools and fonts on both platforms. Linux
+desktop applications use Nix, except Telegram (Flatpak); macOS GUI applications
+use Homebrew casks, with Home Manager retaining their configuration and themes.
+Codex CLI also uses a Homebrew cask on macOS. Alacritty remains in Nix because
+its Homebrew cask is disabled. Homebrew formulas are not used.
+
+When switching an existing Mac, launch the migrated apps from `/Applications`.
+Home Manager removes its old managed app copies during activation; application
+data stays in place.
+
 ## 📋 Table of Contents
 
 - [Chetan's Nix Configuration](#chetans-nix-configuration)
@@ -22,7 +32,7 @@ A comprehensive Nix configuration for reproducible development environments acro
 - 🚀 **Modern Terminal Setup**: Zsh + FZF + Alacritty with enhanced productivity workflows
 - 🧠 **Powerful IDE**: Neovim with LSP, type annotations, smart navigation, and Claude AI integration
 - 🎯 **Terminal Multiplexer**: tmux with discoverable bindings, session management, and persistence
-- 📦 **Package Management**: Nix + Home Manager for reproducible environments
+- 📦 **Package Management**: Nix + Home Manager, with Homebrew casks for macOS GUI apps
 - 🔧 **Cross-Platform**: macOS (Darwin) and Linux (NixOS) support
 - 🎨 **Consistent Theming**: Stylix manages colors, fonts and supported app themes, with Berrit as the default and Navy available through `cb.theme = "navy";`
 - ⚡ **Performance Optimized**: Fast startup times and efficient resource usage
