@@ -255,6 +255,7 @@ in
             "zed"
             "tailscale-app"
             "codex"
+            "antigravity"
             "postico"
           ]
           ++ lib.optionals cfg.enableProf [ "thunderbird" ]
