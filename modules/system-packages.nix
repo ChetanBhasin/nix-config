@@ -71,6 +71,9 @@ let
           gnutar
 
           claude-code
+          antigravity-cli
+          antigravity-hub
+          antigravity-ide
           (pkgs.callPackage ../packages/ccode.nix { })
 
           # Git and Version Control

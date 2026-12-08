@@ -254,7 +254,6 @@ in
             "vlc"
             "zed"
             "tailscale-app"
-            "antigravity"
             "postico"
           ]
           ++ lib.optionals cfg.enableProf [ "thunderbird" ]
