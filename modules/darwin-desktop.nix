@@ -254,7 +254,6 @@ in
             "vlc"
             "zed"
             "tailscale-app"
-            "codex"
             "antigravity"
             "postico"
           ]

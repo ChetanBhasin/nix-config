@@ -25,7 +25,6 @@ let
         ]
         ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
           gcc
-          codex # Homebrew-managed on Darwin.
         ]
         ++ [
           openssl
