@@ -68,17 +68,26 @@ if not ok then
 	return
 end
 
+-- smart-splits v3 ships no multiplexer support; tmux comes from the separate
+-- smart-splits-backend-tmux plugin. The backend also marks the pane with
+-- @pane-is-vim for tmux.
+local backend
+if multiplexer == "tmux" then
+	local ok_backend, tmux_backend = pcall(require, "smart-splits-backend-tmux")
+	if ok_backend then
+		tmux_backend.setup({ disable_nav_when_zoomed = true })
+		backend = "smart-splits-backend-tmux"
+	end
+end
+
 smart_splits.setup({
-	multiplexer_integration = multiplexer,
-	at_edge = "stop",
-	-- smart-splits can query tmux zoom state, but this integration does not
-	-- track it.
-	disable_multiplexer_nav_when_zoomed = true,
+	move = { at_edge = "stop" },
+	mux = { backend = backend, warn_if_unusable = false },
 })
 
 local function previous_pane()
 	if #vim.api.nvim_tabpage_list_wins(0) > 1 then
-		smart_splits.move_cursor_previous()
+		vim.cmd("wincmd p")
 		return
 	end
 

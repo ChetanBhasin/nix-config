@@ -17,6 +17,7 @@ in
       cfg = config.cb.neovim;
       bazelLsp = pkgs.callPackage ../../packages/bazel-lsp.nix { };
       rustGlancer = pkgs.callPackage ../../packages/rust-glancer.nix { };
+      smartSplitsTmux = pkgs.callPackage ../../packages/smart-splits-backend-tmux.nix { };
 
       # Path to the neovim lua config directory (relative to this module)
       nvimConfigPath = ../../home/neovim/config;
@@ -228,6 +229,7 @@ in
             # Multiplexer integration (option name retained for compatibility)
             ++ lib.optionals cfg.enableTmuxIntegration [
               smart-splits-nvim
+              smartSplitsTmux
             ]
             # Treesitter with comprehensive language support
             ++ [

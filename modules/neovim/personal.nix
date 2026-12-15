@@ -11,6 +11,7 @@
       bazelLsp = pkgs.callPackage ../../packages/bazel-lsp.nix { };
       cfg = config.cb.neovim;
       rustGlancer = pkgs.callPackage ../../packages/rust-glancer.nix { };
+      smartSplitsTmux = pkgs.callPackage ../../packages/smart-splits-backend-tmux.nix { };
     in
     with lib;
     {
@@ -81,6 +82,7 @@
               vim-smoothie
               nvim-autopairs # Replaced vim-closer with treesitter-aware autopairs
               smart-splits-nvim # Seamless navigation across Neovim and multiplexer panes
+              smartSplitsTmux # smart-splits v3 tmux backend (core ships none)
               telescope-nvim
               telescope-ui-select-nvim
               telescope-fzf-native-nvim # Fast fuzzy finding
