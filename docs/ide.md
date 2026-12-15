@@ -200,7 +200,7 @@ When you first open Neovim:
 
 | Language | LSP Server | Features |
 |----------|------------|----------|
-| **Rust** | `rust-glancer` (default) | All Cargo features, inlay hints, formatting, check on save |
+| **Rust** | `rust-analyzer` (default, via rustaceanvim) | All Cargo features, inlay hints, formatting, check on save |
 | **TypeScript/JS** | `tsserver` | Parameter hints, type information |
 | **Python** | `ruff` | Type checking, imports |
 | **Go** | `gopls` | Comprehensive inlay hints |
@@ -249,15 +249,13 @@ process(data, options)       // data: DataType, options: Options
 
 ## 🦀 Rust Development
 
-Rust uses **rust-glancer** by default, with all Cargo features enabled through
-`init_options.cargo.allFeatures = true`. Inlay hints, completion, navigation,
-formatting and cargo check on save use glancer. Run `:RustGlancerReindex` to restart
-the server and reindex; restart Neovim after editing initialization options.
-
-Both Home Manager modules support `cb.neovim.rustLsp = "rust-analyzer"` as an
-explicit opt-in. Only that choice installs **rustaceanvim**, which otherwise
-auto-starts rust-analyzer on Rust buffers even without setup. The rustaceanvim
-commands and features below apply to that opt-in.
+The personal configuration uses **rust-analyzer** through **rustaceanvim** by
+default. Set `cb.neovim.rustLsp = "rust-glancer"` to switch back to
+rust-glancer, which enables all Cargo features through
+`init_options.cargo.allFeatures = true`; run `:RustGlancerReindex` to restart it
+and reindex. The exported module still defaults to rust-glancer. Only the
+rust-analyzer choice installs rustaceanvim, which otherwise auto-starts
+rust-analyzer on Rust buffers even without setup.
 
 All Cargo features is a Cargo feature selection, not full rust-analyzer parity:
 glancer v0.4.0 does not execute proc macros, and build script outputs must already

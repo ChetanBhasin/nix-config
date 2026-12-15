@@ -19,7 +19,7 @@
           "rust-analyzer"
           "rust-glancer"
         ];
-        default = "rust-glancer";
+        default = "rust-analyzer";
         description = "Which Rust language server Neovim should use for `.rs` files.";
       };
 
