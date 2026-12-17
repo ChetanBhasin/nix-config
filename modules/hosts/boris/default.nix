@@ -32,6 +32,7 @@ in
         modules.nixos.remote-unlock
         modules.nixos.system-packages
         modules.nixos.hyprland
+        modules.nixos.incus
         modules.nixos.telegram
       ];
 
@@ -58,6 +59,7 @@ in
           description = "Chetan";
           extraGroups = [
             "audio"
+            "incus-admin"
             "networkmanager"
             "video"
           ];
