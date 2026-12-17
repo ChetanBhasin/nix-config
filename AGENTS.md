@@ -23,7 +23,7 @@ which lower-level modules to use.
 - `modules/{terminal,tmux,neovim}/`: feature directories with independent personal
   and exportable Home Manager implementations. The personal terminal files merge
   into one `terminal-personal` module, selected once by the home profile.
-- `modules/hyprland.nix`, `quickshell.nix`, `karabiner.nix`, `zen.nix`:
+- `modules/niri.nix`, `waybar.nix`, `karabiner.nix`, `zen.nix`:
   feature definitions, including related platform and user settings together.
 - `modules/nixpkgs.nix`: shared package configuration and ordered overlays.
 - `modules/nix.nix`, `user.nix`: Nix/Determinate and user/Home Manager integration.
@@ -31,7 +31,7 @@ which lower-level modules to use.
   shared packages, personal profile composition, and macOS desktop policy.
 - `modules/exports.nix`: the stable `homeManagerModules` public entry points and
   the Darwin host-output option declaration.
-- `home/`: shell, Lua, tmux, and Quickshell assets; no Nix module wiring.
+- `home/`: shell, Lua, tmux, Niri, Waybar, Ironbar, SwayNC, and SwayOSD assets; no Nix module wiring.
 - `packages/`: raw package expressions; `theme/{berrit,navy}.nix`: palette data.
   These are outside the auto-imported module tree.
 
@@ -67,7 +67,7 @@ nix flake update
 
 **Host Management**:
 - Available Darwin hosts: `hugh`, `markus`
-- Available Linux hosts: `boris` (NixOS Hyprland workstation)
+- Available Linux hosts: `boris` (NixOS Niri workstation)
 - Default host in Makefile: `hugh`
 
 ## Configuration Guidelines

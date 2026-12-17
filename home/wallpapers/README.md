@@ -14,8 +14,8 @@ Set `cb.theme = "navy";` in a host module to choose Navy, or omit it for Berrit.
 Stylix selects the preset's PNG; personal Home Manager profiles expose it at
 `~/Pictures/Wallpapers/current.png`. On macOS the wallpaper agent checks at login
 and every 30 seconds, changing only visible Spaces whose image differs. It does
-not edit Apple's wallpaper database. Hyprland uses the native Stylix hyprpaper
-target. Standalone public modules do not choose a wallpaper or install the agent.
+not edit Apple's wallpaper database. Niri displays the same image via `swaybg`
+(placed inside the overview backdrop). Standalone public modules do not choose a wallpaper or install the agent.
 
 Override `stylix.image` to select a different image. Changing application colors
 does not recolor these static images. Regenerate a PNG after editing its SVG:

@@ -1,0 +1,184 @@
+* {
+  font-family: "@uiFont@", "Symbols Nerd Font Mono", sans-serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  min-height: 0;
+  border: none;
+  box-shadow: none;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+/* Fully transparent macOS-style menu bar floating over the wallpaper. */
+window#waybar {
+  background: transparent;
+  background-image: none;
+  border-bottom: none;
+  color: @base06@;
+}
+
+tooltip {
+  background-color: rgba(@base00Rgb@, 0.9);
+  color: @base05@;
+  border: 1px solid rgba(@base04Rgb@, 0.18);
+  border-radius: 8px;
+}
+
+tooltip label {
+  color: @base05@;
+  padding: 2px 6px;
+}
+
+.modules-left {
+  padding-left: 8px;
+}
+
+.modules-right {
+  padding-right: 10px;
+}
+
+#custom-launcher {
+  color: @base05@;
+  font-size: 14px;
+  padding: 0 10px;
+  margin: 2px 6px 2px 0;
+  border-radius: 6px;
+  transition: color 120ms ease, background-color 120ms ease;
+}
+
+#custom-launcher:hover {
+  color: @primaryAccent@;
+  background-color: rgba(@base07Rgb@, 0.14);
+}
+
+/* Expanding pill-dot workspace indicators. */
+#workspaces {
+  padding: 0 4px;
+}
+
+#workspaces button {
+  min-width: 7px;
+  min-height: 7px;
+  padding: 0;
+  margin: 10px 4px;
+  border-radius: 999px;
+  background-color: rgba(@base04Rgb@, 0.45);
+  color: transparent;
+  font-size: 0px;
+  transition: all 160ms ease;
+}
+
+#workspaces button:hover {
+  background-color: @base06@;
+}
+
+#workspaces button.empty:not(.active) {
+  background-color: rgba(@base03Rgb@, 0.22);
+}
+
+#workspaces button.active {
+  min-width: 24px;
+  background-color: @primaryAccent@;
+}
+
+#workspaces button.urgent {
+  min-width: 14px;
+  background-color: @error@;
+}
+
+#window {
+  color: @base06@;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 0 12px;
+}
+
+#window image {
+  margin-right: 6px;
+}
+
+window#waybar.empty #window {
+  padding: 0;
+}
+
+#tray,
+#pulseaudio,
+#battery,
+#custom-notification,
+#clock {
+  padding: 0 9px;
+  margin: 2px 1px;
+  border-radius: 6px;
+  color: @base05@;
+  transition: color 120ms ease, background-color 120ms ease;
+}
+
+#pulseaudio:hover,
+#custom-notification:hover,
+#clock:hover {
+  background-color: rgba(@base07Rgb@, 0.14);
+  color: @base07@;
+}
+
+#tray {
+  padding: 0 10px 0 6px;
+  margin-right: 6px;
+  border-right: 1px solid rgba(@base04Rgb@, 0.14);
+  border-radius: 0;
+}
+
+#tray > .passive {
+  -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+  -gtk-icon-effect: highlight;
+  background-color: rgba(@base08Rgb@, 0.22);
+  border-radius: 4px;
+}
+
+#pulseaudio,
+#clock {
+  font-feature-settings: "tnum";
+}
+
+#pulseaudio.muted {
+  color: @dimNeutral@;
+}
+
+#battery.charging,
+#battery.plugged {
+  color: @ok@;
+}
+
+#battery.warning:not(.charging) {
+  color: @warning@;
+}
+
+#battery.critical:not(.charging) {
+  color: @error@;
+}
+
+#custom-notification {
+  color: @softNeutral@;
+  padding: 0 9px;
+}
+
+#custom-notification.notification,
+#custom-notification.inhibited-notification {
+  color: @primaryAccent@;
+  font-weight: 600;
+}
+
+#custom-notification.dnd-none,
+#custom-notification.dnd-notification,
+#custom-notification.dnd-inhibited-none,
+#custom-notification.dnd-inhibited-notification {
+  color: @base0E@;
+}
+
+#clock {
+  color: @base07@;
+  font-weight: 600;
+  padding: 0 8px;
+  margin-left: 2px;
+}

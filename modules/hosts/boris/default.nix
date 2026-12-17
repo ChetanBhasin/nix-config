@@ -31,7 +31,7 @@ in
         ./_hardware.nix
         modules.nixos.remote-unlock
         modules.nixos.system-packages
-        modules.nixos.hyprland
+        modules.nixos.niri
         modules.nixos.incus
         modules.nixos.telegram
       ];
@@ -118,11 +118,6 @@ in
         pcscd.enable = true;
         power-profiles-daemon.enable = true;
         printing.enable = true;
-        # OpenLogi ships `lib/udev/rules.d/70-openlogi.rules` (TAG+="uaccess" for
-        # Logitech 046D hidraw/uinput/event nodes). The `70-` prefix matters: it
-        # must land before systemd's 73-seat-late.rules consumes the tag —
-        # `services.udev.extraRules` (99-local.rules) is too late for uaccess.
-        udev.packages = [ pkgs.openlogi ];
         tailscale = {
           enable = true;
           extraSetFlags = [ "--accept-routes=false" ];
@@ -136,7 +131,6 @@ in
           enableSSHSupport = true;
         };
         nix-index.enable = true;
-        kdeconnect.enable = true;
         steam.enable = true;
         zsh.enable = true;
       };
@@ -243,7 +237,7 @@ in
             includeFonts = true;
             isDarwin = false;
             enableExtras = true;
-            enableHyprland = true;
+            enableNiri = true;
           };
         };
     };

@@ -97,7 +97,20 @@
           set -g @cb_tmux_rename_popup ${builtins.toJSON "${renamePopup}"}
           set -g @cb_tmux_fleet 1
           ${config.lib.stylix.render (builtins.readFile ../../home/tmux/tmux.conf)}
-        '';
+        ''
+        + lib.optionalString pkgs.stdenv.hostPlatform.isLinux (
+          "\n"
+          + config.lib.stylix.render ''
+            # Hide tmux pane borders (without resizing panes) when the terminal
+            # loses focus so an unfocused terminal does not compete with Niri's
+            # active window border. Fixed hook indices keep reloads idempotent.
+            set -g pane-border-style '#{?#{m:*focused*,#{client_flags}},fg=@paneBorder@,fg=@base00@}'
+            set -g pane-active-border-style '#{?#{m:*focused*,#{client_flags}},fg=@paneActiveBorder@,fg=@base00@}'
+            set -g pane-border-format '#[align=centre]#{?#{&&:#{pane_active},#{m:*focused*,#{client_flags}}},#[bg=@base00@#,fg=@primaryAccent@#,bold]  #{=/24/…:pane_title}  #{?#{e|>=|:#{pane_width},52},#[fg=@dimNeutral@#,nobold]· #{=/20/…;b:pane_current_path}  ,},#[bg=@base00@#,fg=@dimNeutral@]  #{=/24/…:pane_title}  }'
+            set-hook -g 'client-focus-in[943]' 'refresh-client -t "#{hook_client}"'
+            set-hook -g 'client-focus-out[943]' 'refresh-client -t "#{hook_client}"'
+          ''
+        );
       };
 
       # Pre-generated which-key menu (generated from which-key-config.yaml via build.py)

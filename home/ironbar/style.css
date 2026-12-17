@@ -1,0 +1,278 @@
+* {
+  font-family: "@uiFont@", "Symbols Nerd Font Mono", sans-serif;
+  font-size: 13px;
+  border: none;
+  box-shadow: none;
+}
+
+window#dock {
+  background-color: rgba(@base01Rgb@, 0.48);
+  background-image: linear-gradient(
+    180deg,
+    rgba(@base07Rgb@, 0.12),
+    rgba(@base07Rgb@, 0.04)
+  );
+  border: 1px solid rgba(@base07Rgb@, 0.18);
+  border-radius: 18px;
+}
+
+#bar {
+  background: transparent;
+  padding: 4px 10px 3px 10px;
+}
+
+.launcher,
+.custom {
+  background: transparent;
+}
+
+.launcher .item,
+.dock-btn {
+  background-color: transparent;
+  border-radius: 12px;
+  padding: 5px 6px 8px 6px;
+  margin: 0 2px;
+  transition:
+    transform 140ms cubic-bezier(0.2, 0.9, 0.3, 1.1),
+    background-color 120ms ease;
+}
+
+.launcher .item:hover,
+.dock-btn:hover {
+  background-color: rgba(@base07Rgb@, 0.12);
+  transform: scale(1.16) translateY(-2px);
+}
+
+.launcher .item:active,
+.dock-btn:active {
+  transform: scale(1.04) translateY(0px);
+}
+
+.dock-sep {
+  min-width: 1px;
+  min-height: 28px;
+  background-color: rgba(@base07Rgb@, 0.2);
+  margin: 6px 6px 9px 6px;
+}
+
+/* macOS-style running indicator dot centered beneath the icon. */
+.launcher .item.open {
+  background-image: radial-gradient(
+    circle at 50% 93%,
+    rgba(@base07Rgb@, 0.55) 0px,
+    rgba(@base07Rgb@, 0.55) 2px,
+    transparent 2.5px
+  );
+}
+
+.launcher .item.focused {
+  background-image: radial-gradient(
+    circle at 50% 93%,
+    @primaryAccent@ 0px,
+    @primaryAccent@ 2.5px,
+    transparent 3px
+  );
+}
+
+.launcher .item.urgent {
+  background-image: radial-gradient(
+    circle at 50% 93%,
+    @error@ 0px,
+    @error@ 2.5px,
+    transparent 3px
+  );
+}
+
+tooltip {
+  background-color: rgba(@base00Rgb@, 0.92);
+  color: @base07@;
+  border: 1px solid rgba(@base07Rgb@, 0.16);
+  border-radius: 8px;
+  padding: 3px 8px;
+}
+
+tooltip label {
+  color: @base07@;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+popover,
+popover.background,
+popover > contents,
+popover.background > contents,
+popover > arrow {
+  background: transparent;
+  background-color: transparent;
+  background-image: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+}
+
+.popup-launcher {
+  background-color: rgba(@base00Rgb@, 0.92);
+  border: 1px solid rgba(@base07Rgb@, 0.16);
+  border-radius: 12px;
+  padding: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.popup-launcher .popup-item {
+  background: transparent;
+  color: @base06@;
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+
+.popup-launcher .popup-item:hover {
+  background-color: rgba(@base07Rgb@, 0.12);
+  color: @base07@;
+}
+
+/* macOS-style curved Downloads fan anchored over the Downloads dock icon. */
+#popup-dock-downloads {
+  background: transparent;
+  padding: 0;
+}
+
+/* Center slot 0's 46px icon directly over the Downloads dock button:
+   left padding (24) + content (340) - half icon (23) = 341px;
+   right padding = 341 * 2 - 364 = 318px. */
+.dl-fan {
+  background: transparent;
+  min-width: 340px;
+  padding: 24px 318px 10px 24px;
+}
+
+.dl-row {
+  margin: 4px 0;
+}
+
+.dl-empty-row {
+  margin: 6px 0;
+}
+
+.dl-item {
+  background: transparent;
+  background-image: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  min-height: 0;
+}
+
+.dl-label {
+  background-color: rgba(@base00Rgb@, 0.88);
+  color: @base07@;
+  border: 1px solid rgba(@base07Rgb@, 0.16);
+  border-radius: 999px;
+  padding: 4px 12px;
+  margin-right: 10px;
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
+}
+
+.dl-open-label {
+  background-color: rgba(@base01Rgb@, 0.88);
+  color: @base06@;
+}
+
+.dl-empty-label {
+  background-color: rgba(@base00Rgb@, 0.78);
+  color: @dimNeutral@;
+  margin-right: 0;
+}
+
+.dl-icon-wrap {
+  min-width: 40px;
+  min-height: 40px;
+  padding: 2px;
+  background-color: rgba(@base01Rgb@, 0.84);
+  border: 1px solid rgba(@base07Rgb@, 0.2);
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.48);
+  transition:
+    transform 150ms cubic-bezier(0.2, 0.9, 0.3, 1.1),
+    border-color 120ms ease,
+    box-shadow 120ms ease,
+    background-color 120ms ease;
+}
+
+.dl-open-icon {
+  background-color: rgba(@base01Rgb@, 0.72);
+}
+
+.dl-icon-wrap picture {
+  min-width: 40px;
+  min-height: 40px;
+}
+
+.dl-open-icon picture {
+  min-width: 32px;
+  min-height: 32px;
+}
+
+/* Quadratic fan arc curving gently inward from the Downloads dock icon. */
+.dl-slot-0 { margin-right: 0px; }
+.dl-slot-1 { margin-right: 3px; }
+.dl-slot-2 { margin-right: 8px; }
+.dl-slot-3 { margin-right: 15px; }
+.dl-slot-4 { margin-right: 24px; }
+.dl-slot-5 { margin-right: 35px; }
+.dl-slot-6 { margin-right: 48px; }
+.dl-slot-7 { margin-right: 63px; }
+
+.dl-slot-0 .dl-icon-wrap { transform: rotate(0deg); }
+.dl-slot-1 .dl-icon-wrap { transform: rotate(-2.2deg); }
+.dl-slot-2 .dl-icon-wrap { transform: rotate(-4.4deg); }
+.dl-slot-3 .dl-icon-wrap { transform: rotate(-6.6deg); }
+.dl-slot-4 .dl-icon-wrap { transform: rotate(-8.8deg); }
+.dl-slot-5 .dl-icon-wrap { transform: rotate(-11deg); }
+.dl-slot-6 .dl-icon-wrap { transform: rotate(-13.2deg); }
+.dl-slot-7 .dl-icon-wrap { transform: rotate(-15.4deg); }
+
+/* Keep the "Open in Files" button positioned at the apex of the active arc. */
+#popup-dock-downloads.dl-count-0 .dl-open-row { margin-right: 0px; }
+#popup-dock-downloads.dl-count-1 .dl-open-row { margin-right: 3px; }
+#popup-dock-downloads.dl-count-2 .dl-open-row { margin-right: 8px; }
+#popup-dock-downloads.dl-count-3 .dl-open-row { margin-right: 15px; }
+#popup-dock-downloads.dl-count-4 .dl-open-row { margin-right: 24px; }
+#popup-dock-downloads.dl-count-5 .dl-open-row { margin-right: 35px; }
+#popup-dock-downloads.dl-count-6 .dl-open-row { margin-right: 48px; }
+#popup-dock-downloads.dl-count-7 .dl-open-row { margin-right: 63px; }
+#popup-dock-downloads.dl-count-8 .dl-open-row { margin-right: 80px; }
+
+#popup-dock-downloads.dl-count-0 .dl-open-icon { transform: rotate(0deg); }
+#popup-dock-downloads.dl-count-1 .dl-open-icon { transform: rotate(-2.2deg); }
+#popup-dock-downloads.dl-count-2 .dl-open-icon { transform: rotate(-4.4deg); }
+#popup-dock-downloads.dl-count-3 .dl-open-icon { transform: rotate(-6.6deg); }
+#popup-dock-downloads.dl-count-4 .dl-open-icon { transform: rotate(-8.8deg); }
+#popup-dock-downloads.dl-count-5 .dl-open-icon { transform: rotate(-11deg); }
+#popup-dock-downloads.dl-count-6 .dl-open-icon { transform: rotate(-13.2deg); }
+#popup-dock-downloads.dl-count-7 .dl-open-icon { transform: rotate(-15.4deg); }
+#popup-dock-downloads.dl-count-8 .dl-open-icon { transform: rotate(-17.6deg); }
+
+.dl-item:hover .dl-label {
+  background-color: rgba(@base01Rgb@, 0.96);
+  border-color: @primaryAccent@;
+  color: @base07@;
+}
+
+#popup-dock-downloads .dl-item:hover .dl-icon-wrap {
+  background-color: rgba(@base01Rgb@, 0.96);
+  border-color: @primaryAccent@;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.58);
+  transform: scale(1.14) rotate(0deg) translateX(-2px);
+}
+
+#popup-dock-downloads .dl-item:active .dl-icon-wrap {
+  transform: scale(1.04) rotate(0deg);
+}

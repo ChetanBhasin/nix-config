@@ -1,0 +1,201 @@
+/* SwayNC 0.12 loads its system default style.css automatically before this file. */
+
+:root {
+  --cc-bg: rgba(@base00Rgb@, 0.78);
+  --noti-border-color: rgba(@base04Rgb@, 0.14);
+  --noti-bg: @base01Rgb@;
+  --noti-bg-alpha: 0.74;
+  --noti-bg-darker: rgba(@base00Rgb@, 0.86);
+  --noti-bg-hover: rgba(@base02Rgb@, 0.82);
+  --noti-bg-focus: rgba(@base02Rgb@, 0.85);
+  --noti-close-bg: rgba(@base02Rgb@, 0.9);
+  --noti-close-bg-hover: @error@;
+  --text-color: @base05@;
+  --text-color-disabled: @dimNeutral@;
+  --bg-selected: @primaryAccent@;
+  --border: 1px solid rgba(@base04Rgb@, 0.14);
+  --border-radius: @shellRadius@px;
+  --notification-icon-size: 44px;
+  --notification-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+  --font-size-body: 12px;
+  --font-size-summary: 13px;
+}
+
+@define-color cc-bg rgba(@base00Rgb@, 0.78);
+@define-color noti-border-color rgba(@base04Rgb@, 0.14);
+@define-color noti-bg rgba(@base01Rgb@, 0.74);
+@define-color noti-bg-opaque @base01@;
+@define-color noti-bg-darker rgba(@base00Rgb@, 0.86);
+@define-color noti-bg-hover rgba(@base02Rgb@, 0.82);
+@define-color noti-bg-hover-opaque @base02@;
+@define-color noti-bg-focus rgba(@base02Rgb@, 0.85);
+@define-color noti-close-bg rgba(@base02Rgb@, 0.9);
+@define-color noti-close-bg-hover @error@;
+@define-color text-color @base05@;
+@define-color text-color-disabled @dimNeutral@;
+@define-color bg-selected @primaryAccent@;
+
+* {
+  font-family: "@uiFont@", "Symbols Nerd Font Mono", sans-serif;
+}
+
+/* Flush frosted drawer docked to the right edge beneath the full-width Waybar. */
+.control-center {
+  background: var(--cc-bg);
+  border-left: 1px solid rgba(@base04Rgb@, 0.16);
+  border-radius: 0;
+  padding: 10px 8px;
+}
+
+.control-center .control-center-list-placeholder {
+  color: @dimNeutral@;
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+.widget-title {
+  margin: 4px 8px 4px 8px;
+  padding: 4px 2px;
+}
+
+.widget-title > label {
+  color: @base07@;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.widget-title > button {
+  background: rgba(@base01Rgb@, 0.75);
+  color: @softNeutral@;
+  border: 1px solid rgba(@base04Rgb@, 0.14);
+  border-radius: @shellSmallRadius@px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.widget-title > button:hover {
+  background: rgba(@base02Rgb@, 0.85);
+  color: @base07@;
+}
+
+.widget-buttons-grid {
+  background: rgba(@base01Rgb@, 0.7);
+  border: 1px solid rgba(@base04Rgb@, 0.12);
+  border-radius: @shellRadius@px;
+  padding: 6px;
+  margin: 6px 8px;
+}
+
+.widget-buttons-grid flowboxchild > button {
+  background: transparent;
+  color: @base05@;
+  border: 1px solid transparent;
+  border-radius: @shellSmallRadius@px;
+  padding: 9px 6px;
+  margin: 2px;
+  font-size: 15px;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.widget-buttons-grid flowboxchild > button:hover {
+  background: rgba(@base04Rgb@, 0.14);
+  color: @base07@;
+}
+
+.widget-buttons-grid flowboxchild > button.toggle:checked {
+  background: @primaryAccent@;
+  color: @base00@;
+}
+
+.widget-volume {
+  background: rgba(@base01Rgb@, 0.7);
+  border: 1px solid rgba(@base04Rgb@, 0.12);
+  border-radius: @shellRadius@px;
+  padding: 10px 14px;
+  margin: 6px 8px;
+  color: @base05@;
+}
+
+.widget-volume scale trough {
+  background: rgba(@base04Rgb@, 0.2);
+  border-radius: 999px;
+  min-height: 6px;
+}
+
+.widget-volume scale highlight {
+  background: @primaryAccent@;
+  border-radius: 999px;
+}
+
+.widget-volume scale slider {
+  background: @base07@;
+  border-radius: 999px;
+  min-width: 14px;
+  min-height: 14px;
+}
+
+.widget-dnd {
+  background: rgba(@base01Rgb@, 0.7);
+  border: 1px solid rgba(@base04Rgb@, 0.12);
+  border-radius: @shellRadius@px;
+  padding: 9px 14px;
+  margin: 6px 8px;
+}
+
+.widget-dnd label {
+  color: @base06@;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.widget-dnd switch {
+  background: rgba(@base04Rgb@, 0.22);
+  border: 1px solid rgba(@base04Rgb@, 0.14);
+  border-radius: 999px;
+}
+
+.widget-dnd switch:checked {
+  background: @primaryAccent@;
+  border-color: @primaryAccent@;
+}
+
+.widget-dnd switch slider {
+  background: @base07@;
+  border-radius: 999px;
+}
+
+.notification-row .notification-background .notification {
+  border-radius: @shellRadius@px;
+  border: 1px solid rgba(@base04Rgb@, 0.14);
+  background: rgba(@base01Rgb@, 0.78);
+}
+
+.floating-notifications .notification-row .notification-background .notification {
+  background: rgba(@base00Rgb@, 0.92);
+  border: 1px solid rgba(@base04Rgb@, 0.18);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48);
+}
+
+.notification-row .notification-background .notification.critical {
+  border-color: @error@;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .summary {
+  color: @base07@;
+  font-weight: 600;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .time {
+  color: @dimNeutral@;
+  font-weight: 500;
+  font-size: 11px;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .body {
+  color: @base05@;
+}
+
+.close-button:hover {
+  color: @base00@;
+}

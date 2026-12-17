@@ -23,25 +23,17 @@ let
         shellSmallRadius = "7";
       };
       lock = {
-        useWallpaper = false;
+        useWallpaper = true;
         background = {
-          path = "screenshot";
-          blur_size = 25;
-          blur_passes = 2;
-          brightness = 0.45;
-          contrast = 0.8;
-          vibrancy = 0.1;
+          blur_passes = 0;
+          brightness = 0.94;
         };
-        backgroundAlpha = "cc";
-        inputAlpha = "66";
-        rounding = 14;
+        backgroundAlpha = "ff";
+        inputAlpha = "cc";
+        rounding = -1;
         outline = 2;
       };
       targets = {
-        hyprland = {
-          base0D = "base09";
-          base03 = "base0D";
-        };
         hyprlock = {
           base03 = "base02";
           base0A = "base0C";
@@ -71,24 +63,19 @@ let
       };
       lock = {
         useWallpaper = true;
-        background.blur_passes = 0;
+        background = {
+          blur_passes = 0;
+          brightness = 0.96;
+        };
         backgroundAlpha = "ff";
-        inputAlpha = "ff";
-        rounding = 4;
-        outline = 1;
+        inputAlpha = "d9";
+        rounding = -1;
+        outline = 2;
       };
       targets = {
         gtk = {
           base0D = "base0F";
           base0E = "base0A";
-        };
-        qt = {
-          base0D = "base0F";
-          base0E = "base0F";
-        };
-        hyprland = {
-          base0D = "base0F";
-          base03 = "base02";
         };
         hyprlock = {
           base03 = "base02";
@@ -222,6 +209,7 @@ in
             tmux.enable = lib.mkDefault false;
           };
         lib.stylix.palette = palette;
+        lib.stylix.tokens = theme.tokens;
         lib.stylix.lock = theme.lock;
         lib.stylix.render = builtins.replaceStrings (map (name: "@${name}@") (
           builtins.attrNames renderValues

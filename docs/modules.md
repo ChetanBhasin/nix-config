@@ -51,11 +51,12 @@ consumer can select the same preset alongside any enabled public feature:
 }
 ```
 
-Native Stylix targets configure Alacritty, Bat, FZF, Starship, Neovim, Hyprland and
+Native Stylix targets configure Alacritty, Bat, FZF, Starship, Neovim and
 Hyprlock. Neovim keeps its local highlight layer after the native colorscheme;
-tmux and Quickshell retain their layouts using the same evaluated palette.
-Berrit keeps orange/blue window borders and a blurred Hyprlock desktop backdrop;
-Navy uses muted red focus borders and its wallpaper without blur. Linux also uses Stylix for GTK, Qt, fontconfig and the console.
+tmux, Niri, Waybar, Ironbar, Fuzzel, SwayNC and SwayOSD retain their layouts using the same
+evaluated palette.
+Berrit keeps amber active window borders; Navy uses muted red focus borders. Both
+present their crisp wallpaper on the Hyprlock lock screen. Linux also uses Stylix for GTK, fontconfig and the console.
 Explicit Stylix palette, font and image settings remain available as overrides.
 
 Every public module imports Stylix itself and keeps `cb.*.enable = false` by
@@ -101,7 +102,7 @@ Berrit preserves the original artwork byte-for-byte; Navy changes only its
 colors. Personal profiles expose the selected image at
 `~/Pictures/Wallpapers/current.png`. The macOS wallpaper agent checks at login
 and every 30 seconds, changing only a visible Space whose image differs.
-Hyprland uses Stylix's hyprpaper target. Public terminal/editor/tmux exports do
+Niri displays the same image with `swaybg` (placed behind the overview backdrop). Public terminal/editor/tmux exports do
 not set an image or install an agent. Override with `stylix.image = ./my-wallpaper.png;`.
 Palette changes do not recolor the static image. See
 [wallpaper notes](../home/wallpapers/README.md).

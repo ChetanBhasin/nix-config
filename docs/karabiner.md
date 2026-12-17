@@ -48,7 +48,8 @@ system shortcuts.
 These are common aliases rather than a complete Linux keyboard layer. Other
 Ctrl combinations retain their app behavior; Ctrl+H does not become Command+H
 (Hide). To resolve an app-specific conflict, edit the GUI rule's application
-condition. Boris is unchanged: its Linux config still swaps physical Ctrl and Super.
+condition. On Boris (NixOS/Niri), physical Ctrl stays Ctrl and XKB swaps Alt
+and Super (`altwin:swap_alt_win`) so the same shortcuts match the macOS labels.
 
 ## Text navigation
 

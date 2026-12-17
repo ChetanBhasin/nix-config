@@ -34,7 +34,7 @@ in
         includeFonts = lib.mkEnableOption "fonts";
         isDarwin = lib.mkEnableOption "include darwin configuration";
         enableExtras = lib.mkEnableOption "enable extra packages";
-        enableHyprland = lib.mkEnableOption "Hyprland desktop session";
+        enableNiri = lib.mkEnableOption "Niri desktop session";
         tmuxFleetSshTargets = lib.mkOption {
           type = lib.types.listOf lib.types.str;
           default = [ ];
@@ -51,8 +51,8 @@ in
         modules.homeManager.telegram
         modules.homeManager.zen
         modules.homeManager.karabiner
-        modules.homeManager.hyprland
-        modules.homeManager.quickshell
+        modules.homeManager.niri
+        modules.homeManager.waybar
       ];
 
       config = {
@@ -65,8 +65,7 @@ in
             fzf.enable = true;
             starship.enable = true;
             fontconfig.enable = pkgs.stdenv.hostPlatform.isLinux;
-            gtk.enable = cfg.enableHyprland;
-            qt.enable = cfg.enableHyprland;
+            gtk.enable = cfg.enableNiri;
           };
         };
         fonts.fontconfig = lib.mkIf cfg.includeFonts { enable = true; };
@@ -199,7 +198,6 @@ in
             slack
             systemd
             vlc
-            openlogi
             zen
           ];
 
