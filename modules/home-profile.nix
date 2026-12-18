@@ -49,6 +49,7 @@ in
         modules.homeManager.neovim-personal
         modules.homeManager.tmux-personal
         modules.homeManager.telegram
+        modules.homeManager.thunderbird
         modules.homeManager.zen
         modules.homeManager.karabiner
         modules.homeManager.niri

@@ -61,11 +61,22 @@
       };
 
       # SwayOSD privileged backend (for Caps Lock / Num Lock / backlight hooks;
-      # grants access to `wheel` users via its shipped polkit rule).
+      # grants access to `wheel` users via its shipped polkit rule), GVfs +
+      # Sushi (Nautilus Trash/mounts + Quick Look previews), and I2C/DDC/CI for
+      # external monitor brightness via ddcutil.
+      services.gvfs.enable = true;
+      services.gnome.sushi.enable = true;
+      hardware.i2c.enable = true;
       systemd.packages = [ pkgs.swayosd ];
       services.dbus.packages = [ pkgs.swayosd ];
-      services.udev.packages = [ pkgs.swayosd ];
-      environment.systemPackages = [ pkgs.swayosd ];
+      services.udev.packages = [
+        pkgs.swayosd
+        pkgs.ddcutil
+      ];
+      environment.systemPackages = [
+        pkgs.swayosd
+        pkgs.ddcutil
+      ];
       systemd.services.swayosd-libinput-backend.wantedBy = [ "graphical.target" ];
 
       environment.sessionVariables = {
@@ -100,10 +111,43 @@
 
       niriExe = getExe pkgs.niri;
       fuzzelExe = getExe pkgs.fuzzel;
+      pwvucontrolExe = getExe pkgs.pwvucontrol;
+      overskrideExe = getExe pkgs.overskride;
       swayncClient = getExe' pkgs.swaynotificationcenter "swaync-client";
       swayosdClient = getExe' pkgs.swayosd "swayosd-client";
       wtypeExe = getExe pkgs.wtype;
       pkillExe = getExe' pkgs.procps "pkill";
+
+      brightnessHelper = pkgs.writeShellApplication {
+        name = "niri-brightness";
+        runtimeInputs = [
+          pkgs.coreutils
+          pkgs.ddcutil
+          pkgs.gawk
+          pkgs.swayosd
+          pkgs.util-linux
+        ];
+        text = builtins.readFile ../home/niri/brightness.bash;
+      };
+      brightnessExe = "${brightnessHelper}/bin/niri-brightness";
+
+      screenshotAnnotate = pkgs.writeShellApplication {
+        name = "niri-screenshot-annotate";
+        runtimeInputs = [
+          pkgs.coreutils
+          pkgs.grim
+          pkgs.satty
+          pkgs.slurp
+          pkgs.wl-clipboard
+        ];
+        runtimeEnv = {
+          SLURP_BG = "${hex theme.base00}88";
+          SLURP_BORDER = "${hex theme.primaryAccent}ff";
+          SLURP_SEL = "${hex theme.primaryAccent}22";
+        };
+        text = builtins.readFile ../home/niri/screenshot-annotate.bash;
+      };
+      screenshotAnnotateExe = "${screenshotAnnotate}/bin/niri-screenshot-annotate";
 
       downloadsFan = pkgs.writeShellApplication {
         name = "niri-downloads-fan";
@@ -251,7 +295,10 @@
               minimize_focused = false;
               launch_command = "${pkgs.gtk3}/bin/gtk-launch {app_name}";
               favorites = [
+                "org.gnome.Nautilus"
                 "Alacritty"
+                "thunderbird"
+                "ticktick"
                 "slack"
                 "zen"
               ];
@@ -622,7 +669,10 @@
         // Floating utility and picture-in-picture windows.
         window-rule {
             match title=r#"^Picture-in-Picture$"#
-            match app-id=r#"^org\.pulseaudio\.pavucontrol$"#
+            match app-id=r#"^com\.saivert\.pwvucontrol$"#
+            match app-id=r#"^io\.github\.kaii_lb\.Overskride$"#
+            match app-id=r#"^dev\.deedles\.Trayscale$"#
+            match app-id=r#"^com\.gabm\.satty$"#
             match app-id=r#"^nm-connection-editor$"#
             match app-id=r#"^\.?blueman-manager"#
             match app-id=r#"proton\.?vpn"#
@@ -725,8 +775,12 @@
             // Help and session controls.
             Mod+Slash hotkey-overlay-title="Show keyboard shortcuts" { show-hotkey-overlay; }
             Mod+Shift+Slash hotkey-overlay-title=null { show-hotkey-overlay; }
+            // Lock screen: macOS Ctrl+Cmd+Q, Ctrl+Alt+L, and XF86ScreenSaver
+            // (emitted by logiops when the ERGO K860's Lock key is pressed,
+            // leaving Alt+L and Mod+L untouched).
             Mod+Ctrl+Q repeat=false hotkey-overlay-title="Lock screen" { spawn "loginctl" "lock-session"; }
             Ctrl+Alt+L repeat=false hotkey-overlay-title=null { spawn "loginctl" "lock-session"; }
+            XF86ScreenSaver repeat=false hotkey-overlay-title=null { spawn "loginctl" "lock-session"; }
             Mod+Shift+E hotkey-overlay-title="Quit niri" { quit; }
             Mod+Ctrl+M hotkey-overlay-title=null { quit; }
             Mod+Shift+P hotkey-overlay-title="Power off monitors" { power-off-monitors; }
@@ -746,7 +800,7 @@
             Mod+Alt+F repeat=false hotkey-overlay-title="Focus or open Figma" { spawn "${focusOrOpenExe}" "figma" "figma-linux"; }
             Mod+Alt+E repeat=false hotkey-overlay-title="Focus or open Signal" { spawn "${focusOrOpenExe}" "signal" "signal-desktop"; }
             Mod+Alt+S repeat=false hotkey-overlay-title="Focus or open Spotify" { spawn "${focusOrOpenExe}" "spotify" "spotify"; }
-            Mod+Alt+M repeat=false hotkey-overlay-title="Focus or open Proton Mail" { spawn "${focusOrOpenExe}" "proton.?mail" "proton-mail"; }
+            Mod+Alt+M repeat=false hotkey-overlay-title="Focus or open Thunderbird" { spawn "${focusOrOpenExe}" "^thunderbird" "thunderbird"; }
             Mod+Alt+G repeat=false hotkey-overlay-title="Focus or open Discord" { spawn "${focusOrOpenExe}" "discord" "Discord"; }
             Mod+Alt+L repeat=false hotkey-overlay-title="Focus or open Slack" { spawn "${focusOrOpenExe}" "slack" "slack"; }
             Mod+Alt+Z repeat=false hotkey-overlay-title="Focus or open Zoom" { spawn "${focusOrOpenExe}" "zoom" "zoom"; }
@@ -831,11 +885,14 @@
             Mod+Shift+WheelScrollDown hotkey-overlay-title=null { focus-column-right; }
             Mod+Shift+WheelScrollUp hotkey-overlay-title=null { focus-column-left; }
 
-            // Screenshots (macOS Cmd+Shift+3/4/5 and Print). Saved to
-            // ~/Pictures/Screenshots and copied to the clipboard.
+            // Screenshots (macOS Cmd+Shift+3/4/5, Satty annotation, and Print).
+            // Saved to ~/Pictures/Screenshots and copied to the clipboard.
             Mod+Shift+3 hotkey-overlay-title="Screenshot screen" { screenshot-screen; }
             Mod+Shift+4 hotkey-overlay-title="Screenshot region" { screenshot; }
             Mod+Shift+5 hotkey-overlay-title="Screenshot window" { screenshot-window; }
+            Mod+Shift+A repeat=false hotkey-overlay-title="Screenshot region & annotate (Satty)" { spawn "${screenshotAnnotateExe}" "region"; }
+            Mod+Ctrl+Shift+4 repeat=false hotkey-overlay-title=null { spawn "${screenshotAnnotateExe}" "region"; }
+            Mod+Ctrl+Shift+A repeat=false hotkey-overlay-title="Annotate clipboard image (Satty)" { spawn "${screenshotAnnotateExe}" "clipboard"; }
             Print hotkey-overlay-title=null { screenshot-screen; }
             Shift+Print hotkey-overlay-title=null { screenshot; }
             Alt+Print hotkey-overlay-title=null { screenshot-window; }
@@ -845,8 +902,8 @@
             XF86AudioLowerVolume allow-when-locked=true hotkey-overlay-title=null { spawn "${swayosdClient}" "--output-volume" "-5"; }
             XF86AudioMute allow-when-locked=true repeat=false hotkey-overlay-title=null { spawn "${swayosdClient}" "--output-volume" "mute-toggle"; }
             XF86AudioMicMute allow-when-locked=true repeat=false hotkey-overlay-title=null { spawn "${swayosdClient}" "--input-volume" "mute-toggle"; }
-            XF86MonBrightnessUp allow-when-locked=true hotkey-overlay-title=null { spawn "${swayosdClient}" "--brightness" "+5"; }
-            XF86MonBrightnessDown allow-when-locked=true hotkey-overlay-title=null { spawn "${swayosdClient}" "--brightness" "-5"; }
+            XF86MonBrightnessUp allow-when-locked=true hotkey-overlay-title=null { spawn "${brightnessExe}" "up"; }
+            XF86MonBrightnessDown allow-when-locked=true hotkey-overlay-title=null { spawn "${brightnessExe}" "down"; }
             XF86AudioPlay allow-when-locked=true repeat=false hotkey-overlay-title=null { spawn "${swayosdClient}" "--playerctl" "play-pause"; }
             XF86AudioStop allow-when-locked=true repeat=false hotkey-overlay-title=null { spawn "${swayosdClient}" "--playerctl" "stop"; }
             XF86AudioNext allow-when-locked=true repeat=false hotkey-overlay-title=null { spawn "${swayosdClient}" "--playerctl" "next"; }
@@ -1052,7 +1109,7 @@
                   }
                   {
                     label = "󰂯";
-                    command = "blueman-manager";
+                    command = "${overskrideExe}";
                   }
                   {
                     label = "󰛳";
@@ -1060,7 +1117,7 @@
                   }
                   {
                     label = "󰕾";
-                    command = "${getExe pkgs.pavucontrol}";
+                    command = "${pwvucontrolExe}";
                   }
                   {
                     label = "󰌾";
@@ -1209,6 +1266,49 @@
 
         services.network-manager-applet.enable = true;
         services.blueman-applet.enable = true;
+        services.trayscale.enable = true;
+        systemd.user.services.trayscale.Unit.After = [ "waybar.service" ];
+
+        programs.satty = {
+          enable = true;
+          settings = {
+            general = {
+              fullscreen = false;
+              resize.mode = "smart";
+              floating-hack = true;
+              early-exit = [
+                "save"
+                "save-as"
+              ];
+              corner-roundness = 12;
+              initial-tool = "arrow";
+              copy-command = "wl-copy";
+              output-filename = "${config.home.homeDirectory}/Pictures/Screenshots/Screenshot-%Y-%m-%d-%H-%M-%S.png";
+              actions-on-enter = [
+                "save-to-clipboard"
+                "save-to-file"
+                "exit"
+              ];
+              actions-on-escape = [ "exit" ];
+              no-window-decoration = true;
+              notification-thumbnail = "screenshot";
+            };
+            font = {
+              family = uiFont;
+              style = "Medium";
+            };
+            color-palette.palette = [
+              "${theme.error}ff"
+              "${theme.base09}ff"
+              "${theme.primaryAccent}ff"
+              "${theme.ok}ff"
+              "${theme.info}ff"
+              "${theme.base0E}ff"
+              "${theme.base07}ff"
+              "${theme.base00}ff"
+            ];
+          };
+        };
 
         home.packages = with pkgs; [
           wl-clipboard
@@ -1217,7 +1317,10 @@
           playerctl
           pamixer
           libnotify
-          pavucontrol
+          pwvucontrol
+          overskride
+          trayscale
+          ffmpegthumbnailer
           swaybg
           ironbar
           nautilus

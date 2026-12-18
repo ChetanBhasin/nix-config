@@ -16,9 +16,44 @@
       fuzzelExe = getExe pkgs.fuzzel;
       niriExe = getExe pkgs.niri;
       pamixerExe = getExe pkgs.pamixer;
-      pavucontrolExe = getExe pkgs.pavucontrol;
+      pwvucontrolExe = getExe pkgs.pwvucontrol;
       pkillExe = getExe' pkgs.procps "pkill";
       swayncClient = getExe' pkgs.swaynotificationcenter "swaync-client";
+
+      # Waybar hosts org.kde.StatusNotifierWatcher in-process and recreates it on
+      # SIGUSR2 reload. Apps whose SNI library does not watch NameOwnerChanged
+      # (notably Trayscale / deedles.dev/tray) lose their tray icon on reload or
+      # boot race unless re-registered once the watcher is back on D-Bus.
+      waybarSyncTray = pkgs.writeShellApplication {
+        name = "waybar-sync-tray";
+        runtimeInputs = [
+          pkgs.coreutils
+          pkgs.gawk
+          pkgs.systemd
+        ];
+        text = ''
+          if [[ "''${1:-}" == "reload" && -n "''${2:-}" ]]; then
+            kill -SIGUSR2 "$2"
+            sleep 1
+          fi
+          for _ in $(seq 1 30); do
+            if busctl --user --quiet call org.kde.StatusNotifierWatcher /StatusNotifierWatcher \
+              org.freedesktop.DBus.Peer Ping 2>/dev/null; then
+              break
+            fi
+            sleep 0.1
+          done
+          registered=$(busctl --user get-property org.kde.StatusNotifierWatcher /StatusNotifierWatcher \
+            org.kde.StatusNotifierWatcher RegisteredStatusNotifierItems 2>/dev/null || true)
+          while IFS= read -r name; do
+            [[ -n "$name" ]] || continue
+            if [[ "$registered" != *"$name"* ]]; then
+              busctl --user call org.kde.StatusNotifierWatcher /StatusNotifierWatcher \
+                org.kde.StatusNotifierWatcher RegisterStatusNotifierItem s "$name" 2>/dev/null || true
+            fi
+          done < <(busctl --user list --no-legend 2>/dev/null | awk '$1 ~ /^org\.freedesktop\.StatusNotifierItem-/ { print $1 }')
+        '';
+      };
 
       style =
         builtins.replaceStrings
@@ -67,6 +102,7 @@
               "tray"
               "pulseaudio"
               "battery"
+              "idle_inhibitor"
               "custom/notification"
               "clock"
             ];
@@ -93,6 +129,8 @@
                 "(.*) — Zen Browser" = "$1";
                 "(.*) - Zen Browser" = "$1";
                 "(.*) — Mozilla Firefox" = "$1";
+                "(.*) — Mozilla Thunderbird" = "$1";
+                "(.*) - Mozilla Thunderbird" = "$1";
                 "(.*) - Google Chrome" = "$1";
                 "(.*) - Discord" = "$1";
                 "(.*) - Slack" = "$1";
@@ -118,7 +156,17 @@
               ];
               tooltip-format = "{desc} · {volume}%\nClick: mute · Right-click: mixer";
               on-click = "${pamixerExe} -t";
-              on-click-right = "${pavucontrolExe}";
+              on-click-right = "${pwvucontrolExe}";
+            };
+
+            idle_inhibitor = {
+              format = "{icon}";
+              format-icons = {
+                activated = "󰅶";
+                deactivated = "󰛊";
+              };
+              tooltip-format-activated = "Caffeine active (idle &amp; lock paused)";
+              tooltip-format-deactivated = "Caffeine off (click to stay awake)";
             };
 
             battery = {
@@ -174,6 +222,11 @@
               };
             };
           };
+        };
+
+        systemd.user.services.waybar.Service = {
+          ExecStartPost = "${waybarSyncTray}/bin/waybar-sync-tray";
+          ExecReload = mkForce "${waybarSyncTray}/bin/waybar-sync-tray reload $MAINPID";
         };
       };
     };

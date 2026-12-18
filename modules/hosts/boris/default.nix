@@ -45,10 +45,9 @@ in
       i18n.defaultLocale = "en_US.UTF-8";
       console.keyMap = "us";
 
-      # hidraw is a loadable module nothing auto-loads on this machine; OpenLogi
-      # (Logitech BT keyboard/mouse remapping) cannot enumerate a single device
-      # without it. Apply this, then reboot once so the module is up before the
-      # Bluetooth devices reconnect (udev uaccess ACLs only attach on connect).
+      # hidraw and uinput are required by logiops (logid) to intercept the
+      # Logitech ERGO K860's hardware Lock key over HID++ and emit KEY_COFFEE
+      # (XF86ScreenSaver) without remapping Alt+L or Mod+L.
       boot.kernelModules = [
         "hidraw"
         "uinput"
@@ -59,6 +58,7 @@ in
           description = "Chetan";
           extraGroups = [
             "audio"
+            "i2c"
             "incus-admin"
             "networkmanager"
             "video"
@@ -114,6 +114,7 @@ in
         # blueman-mechanism, the privileged D-Bus/polkit helper the home-manager
         # blueman-applet needs for pairing and rfkill.
         blueman.enable = true;
+        dbus.packages = [ pkgs.logiops ];
         fwupd.enable = true;
         pcscd.enable = true;
         power-profiles-daemon.enable = true;
@@ -121,6 +122,53 @@ in
         tailscale = {
           enable = true;
           extraSetFlags = [ "--accept-routes=false" ];
+        };
+      };
+
+      # Divert only the Logitech ERGO K860's physical Lock key (HID++ CID
+      # 0x006f / 0x00c2) to KEY_COFFEE (XF86ScreenSaver), leaving Alt+L and
+      # Mod+L untouched and leaving the LIFT mouse at firmware defaults.
+      environment.etc."logid.cfg".text =
+        let
+          k860Entry = name: ''
+            {
+              name: ${builtins.toJSON name};
+              buttons: (
+                {
+                  cid: 0x006f;
+                  action = {
+                    type: "Keypress";
+                    keys: ["KEY_COFFEE"];
+                  };
+                },
+                {
+                  cid: 0x00c2;
+                  action = {
+                    type: "Keypress";
+                    keys: ["KEY_COFFEE"];
+                  };
+                }
+              );
+            }
+          '';
+        in
+        ''
+          devices: (
+          ${k860Entry "Wireless Keyboard ERGO K860"},
+          ${k860Entry "ERGO K860"}
+          );
+        '';
+
+      systemd.services.logid = {
+        description = "Logitech Configuration Daemon (logiops)";
+        after = [ "multi-user.target" ];
+        wantedBy = [ "multi-user.target" ];
+        restartTriggers = [ config.environment.etc."logid.cfg".source ];
+        serviceConfig = {
+          Type = "simple";
+          ExecStart = "${lib.getExe pkgs.logiops} -c /etc/logid.cfg";
+          Restart = "on-failure";
+          RestartSec = 2;
         };
       };
 
@@ -160,13 +208,21 @@ in
         {
           imports = [ modules.homeManager.personal ];
 
+          services.protonmail-bridge = {
+            enable = true;
+            extraPackages = [ pkgs.gnome-keyring ];
+          };
+          # Stay idle until the first interactive `protonmail-bridge --cli` login
+          # creates the vault, so the daemon does not hold the lockfile beforehand.
+          systemd.user.services.protonmail-bridge.Unit.ConditionPathExists =
+            "%h/.config/protonmail/bridge-v3/vault.enc";
+
           home = {
             packages = with pkgs; [
               (_1password-gui.override {
                 polkitPolicyOwners = [ "chetan" ];
               })
               cryptomator
-              protonmail-bridge
               zoom-us
               (writeShellApplication {
                 name = "keyring-unlock";

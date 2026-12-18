@@ -1,0 +1,343 @@
+/* Apple-Mail-inspired Berrit dark theme for Thunderbird 153 ESR.
+ * Loaded as a scoped USER_SHEET via autoconfig so Thunderbird owns its own
+ * profiles.ini and prefs.js while getting the custom chrome on first launch.
+ */
+
+@-moz-document url-prefix("chrome://"),
+               url-prefix("about:3pane"),
+               url-prefix("about:message"),
+               url-prefix("about:addressbook"),
+               url-prefix("about:preferences"),
+               url-prefix("about:accountsettings"),
+               url-prefix("about:accounthub"),
+               url-prefix("about:accountcentral") {
+  :host,
+  :root {
+    font-family: "@uiFont@", sans-serif;
+
+    /* Replace Thunderbird's cold blue-slate dark palette with warm Berrit surfaces. */
+    --color-surface-lower-dark: #181a1b;
+    --color-surface-base-dark: @base00@;
+    --color-surface-subtle-dark: #222425;
+    --color-surface-raised-dark: @base01@;
+    --color-surface-deep-dark: @base02@;
+    --color-surface-border-dark: rgba(@base04Rgb@, 0.14);
+    --color-surface-border-intense-dark: rgba(@base04Rgb@, 0.28);
+
+    --color-text-base-dark: @base07@;
+    --color-text-secondary-dark: @base05@;
+    --color-text-muted-dark: @dimNeutral@;
+    --color-text-highlight-dark: @primaryAccent@;
+    --color-text-brand-dark: @primaryAccent@;
+    --color-text-warning-dark: @warning@;
+    --color-text-critical-dark: @error@;
+    --color-text-success-dark: @ok@;
+
+    --color-primary-soft-dark: rgba(@primaryAccentRgb@, 0.16);
+    --color-primary-default-dark: @primaryAccent@;
+    --color-primary-hover-dark: @base07@;
+    --color-primary-pressed-dark: @base09@;
+
+    --layout-background-0: @base00@;
+    --layout-background-1: #222425;
+    --layout-background-2: @base01@;
+    --layout-background-3: @base02@;
+    --layout-background-4: rgba(@base07Rgb@, 0.12);
+
+    --layout-color-0: @base07@;
+    --layout-color-1: @base06@;
+    --layout-color-2: @base04@;
+    --layout-color-3: @dimNeutral@;
+
+    --layout-border-0: rgba(@base04Rgb@, 0.14);
+    --layout-border-1: rgba(@base04Rgb@, 0.22);
+    --layout-border-2: rgba(@base04Rgb@, 0.30);
+
+    --selected-item-color: @primaryAccent@;
+    --selected-item-text-color: @base00@;
+    --primary: @primaryAccent@;
+
+    --toolbar-background-color: #222425;
+    --toolbar-text-color: @base06@;
+    --sidebar-background-color: #222425;
+    --sidebar-text-color: @base06@;
+    --sidebar-border-color: rgba(@base04Rgb@, 0.14);
+
+    --button-border-radius: 8px;
+    --listbox-border-radius: 8px;
+
+    --tree-view-bg: @base00@;
+    --tree-view-color: @base05@;
+    --treeitem-background-hover: rgba(@base07Rgb@, 0.08);
+    --treeitem-background-selected: rgba(@primaryAccentRgb@, 0.14);
+    --treeitem-background-active: rgba(@primaryAccentRgb@, 0.22);
+    --treeitem-text-active: @base07@;
+
+    --list-container-border: transparent;
+    --list-container-background-hover: rgba(@base07Rgb@, 0.07);
+    --list-container-border-hover: rgba(@base07Rgb@, 0.10);
+    --list-container-background-selected: rgba(@primaryAccentRgb@, 0.12);
+    --list-container-border-selected: rgba(@primaryAccentRgb@, 0.24);
+    --list-container-background-selected-current: rgba(@primaryAccentRgb@, 0.18);
+    --list-container-border-selected-current: rgba(@primaryAccentRgb@, 0.34);
+    --list-container-background-selected-focused: rgba(@primaryAccentRgb@, 0.16);
+    --list-container-border-selected-focused: rgba(@primaryAccentRgb@, 0.32);
+    --list-container-background-selected-current-focused: rgba(@primaryAccentRgb@, 0.22);
+    --list-container-border-selected-current-focused: rgba(@primaryAccentRgb@, 0.55);
+
+    --folderpane-unread-count-background: rgba(@base07Rgb@, 0.12);
+    --folderpane-unread-count-text: @base07@;
+    --folderpane-unread-new-count-background: @primaryAccent@;
+    --folderpane-total-count-background: rgba(@base04Rgb@, 0.14);
+    --folderpane-total-count-text: @base05@;
+
+    --new-subject-color: @base07@;
+    --new-color: @primaryAccent@;
+    --unread-color: @base07@;
+    --thread-pane-unread-fill: @primaryAccent@;
+    --thread-pane-unread-stroke: @primaryAccent@;
+    --thread-pane-flag-fill: @base09@;
+    --thread-pane-flag-stroke: @base09@;
+    --thread-pane-spam-fill: @error@;
+    --thread-pane-spam-stroke: @error@;
+
+    --spaces-bg-color: #181a1b;
+    --spaces-bg-image: none;
+    --spaces-button-active-bg-color: rgba(@primaryAccentRgb@, 0.22);
+    --spaces-button-active-text-color: @primaryAccent@;
+    --spaces-button-badge-bg-color: @error@;
+    --spaces-button-badge-text-color: @base00@;
+
+    scrollbar-width: thin;
+    scrollbar-color: rgba(@base04Rgb@, 0.28) transparent;
+  }
+
+  /* Unified Apple-Mail-style headerbar without redundant CSD window controls. */
+  #navigation-toolbox,
+  unified-toolbar {
+    background-color: #222425 !important;
+    color: @base06@ !important;
+    border-block-end: 1px solid rgba(@base04Rgb@, 0.14) !important;
+  }
+
+  #unifiedToolbarContainer .titlebar-buttonbox-container,
+  #tabs-toolbar .titlebar-buttonbox-container {
+    display: none !important;
+  }
+
+  #unifiedToolbar {
+    padding-block: 6px !important;
+    padding-inline: 10px !important;
+  }
+
+  #unifiedToolbar .button:is(.toolbar-button, .unified-toolbar-button),
+  .toolbarbutton-1 {
+    border-radius: 8px !important;
+    transition: background-color 120ms ease, color 120ms ease;
+  }
+
+  #unifiedToolbar .button:is(.toolbar-button, .unified-toolbar-button):hover,
+  .toolbarbutton-1:hover {
+    background-color: rgba(@base07Rgb@, 0.10) !important;
+  }
+
+  /* Pill-shaped Spotlight-style search bar in the unified toolbar. */
+  global-search-bar,
+  search-bar,
+  .search-bar {
+    border-radius: 999px !important;
+  }
+
+  global-search-bar input,
+  search-bar input,
+  #qfb-qs-textbox {
+    background-color: rgba(@base00Rgb@, 0.85) !important;
+    color: @base07@ !important;
+    border: 1px solid rgba(@base04Rgb@, 0.18) !important;
+    border-radius: 999px !important;
+    padding-inline: 12px !important;
+  }
+
+  global-search-bar input:focus,
+  search-bar input:focus,
+  #qfb-qs-textbox:focus {
+    border-color: @primaryAccent@ !important;
+    outline: none !important;
+  }
+
+  /* Clean slim spaces rail. */
+  #spacesToolbar,
+  .spaces-toolbar {
+    background-color: #181a1b !important;
+    border-inline-end: 1px solid rgba(@base04Rgb@, 0.10) !important;
+  }
+
+  .spaces-toolbar-button {
+    border-radius: 9px !important;
+    transition: background-color 120ms ease, color 120ms ease;
+  }
+
+  .spaces-toolbar-button:hover {
+    background-color: rgba(@base07Rgb@, 0.08) !important;
+  }
+
+  /* Tabs bar (auto-hidden when only Mail is open; clean pills when shown). */
+  #tabs-toolbar {
+    background-color: #1a1c1d !important;
+    border-block-end: 1px solid rgba(@base04Rgb@, 0.10) !important;
+  }
+
+  .tabmail-tab .tab-background {
+    border-radius: 8px !important;
+    margin-block: 3px !important;
+  }
+
+  .tabmail-tab[selected="true"] .tab-background {
+    background-color: @base01@ !important;
+    border: 1px solid rgba(@base04Rgb@, 0.16) !important;
+  }
+
+  /* Folder sidebar (Apple Mail recessed rail + rounded selection pills). */
+  #folderPane,
+  #folderPaneHeaderBar,
+  #folderTree {
+    background-color: #222425 !important;
+  }
+
+  #folderPaneHeaderBar {
+    border-block-end: 1px solid rgba(@base04Rgb@, 0.10) !important;
+    padding: 6px 8px !important;
+  }
+
+  #folderTree li > .container {
+    border-radius: 8px !important;
+    margin-inline: 6px !important;
+    padding-block: 3px !important;
+    min-block-size: 28px !important;
+  }
+
+  #folderTree .folder-count-badge {
+    border-radius: 999px !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    font-variant-numeric: tabular-nums;
+    padding-inline: 6px !important;
+  }
+
+  /* Hairline pane splitters instead of thick chrome dividers. */
+  hr[is="pane-splitter"] {
+    background-color: rgba(@base04Rgb@, 0.14) !important;
+  }
+
+  hr[is="pane-splitter"]:hover {
+    background-color: rgba(@primaryAccentRgb@, 0.45) !important;
+  }
+
+  /* Message list header bar and Apple-Mail-style message cards. */
+  .list-header-bar {
+    background-color: #222425 !important;
+    border-block-end: 1px solid rgba(@base04Rgb@, 0.14) !important;
+    padding-block: 4px !important;
+    padding-inline: 10px !important;
+  }
+
+  .list-header-title {
+    color: @base07@ !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.01em;
+  }
+
+  .thread-pane-count-info {
+    color: @dimNeutral@ !important;
+    font-variant-numeric: tabular-nums;
+  }
+
+  #threadTree[rows="thread-card"] {
+    background-color: @base00@ !important;
+    padding-inline: 6px !important;
+    padding-block: 6px !important;
+  }
+
+  #threadTree[rows="thread-card"] .card-layout .card-container {
+    border-radius: 10px !important;
+    padding-inline: 10px !important;
+    padding-block: 7px !important;
+    border: 1px solid transparent !important;
+    transition: background-color 120ms ease, border-color 120ms ease;
+  }
+
+  #threadTree[rows="thread-card"] .card-layout:not(.selected):hover .card-container {
+    background-color: rgba(@base07Rgb@, 0.06) !important;
+    border-color: rgba(@base04Rgb@, 0.12) !important;
+  }
+
+  #threadTree[rows="thread-card"] .card-layout.selected .card-container {
+    background-color: rgba(@primaryAccentRgb@, 0.16) !important;
+    border-color: rgba(@primaryAccentRgb@, 0.42) !important;
+  }
+
+  #threadTree[rows="thread-card"] .card-layout[data-properties~="unread"] {
+    --read-status-fill: @primaryAccent@;
+    --read-status-stroke: @primaryAccent@;
+  }
+
+  #threadTree[rows="thread-card"] .card-layout[data-properties~="unread"] .sender,
+  #threadTree[rows="thread-card"] .card-layout[data-properties~="unread"] .subject {
+    color: @base07@ !important;
+  }
+
+  #threadTree[rows="thread-card"] .card-layout:not([data-properties~="unread"]) .sender {
+    color: @base06@ !important;
+  }
+
+  #threadTree[rows="thread-card"] .card-layout:not([data-properties~="unread"]) .subject {
+    color: @base04@ !important;
+  }
+
+  #threadTree[rows="thread-card"] .date {
+    color: @dimNeutral@ !important;
+    font-variant-numeric: tabular-nums;
+    font-size: 11.5px !important;
+  }
+
+  /* Reading pane header (airy Apple-Mail-like separation above the message body). */
+  #messageHeader,
+  .message-header-container {
+    background-color: #222425 !important;
+  }
+
+  #messageHeader {
+    padding: 12px 18px 10px 18px !important;
+    border-block-end: 1px solid rgba(@base04Rgb@, 0.14) !important;
+  }
+
+  #expandedsubjectBox .header-value {
+    color: @base07@ !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.01em;
+  }
+
+  .message-header-view-button,
+  .header-buttons-container .toolbarbutton-1 {
+    border-radius: 8px !important;
+    background-color: rgba(@base07Rgb@, 0.05) !important;
+    border: 1px solid rgba(@base04Rgb@, 0.14) !important;
+    padding: 4px 9px !important;
+  }
+
+  .message-header-view-button:hover,
+  .header-buttons-container .toolbarbutton-1:hover {
+    background-color: rgba(@base07Rgb@, 0.11) !important;
+    border-color: rgba(@primaryAccentRgb@, 0.40) !important;
+  }
+
+  /* Quiet, slim status bar. */
+  #status-bar {
+    background-color: #181a1b !important;
+    color: @dimNeutral@ !important;
+    border-block-start: 1px solid rgba(@base04Rgb@, 0.10) !important;
+    font-size: 11px !important;
+    min-block-size: 22px !important;
+  }
+}

@@ -103,6 +103,7 @@ window#waybar.empty #window {
 #tray,
 #pulseaudio,
 #battery,
+#idle_inhibitor,
 #custom-notification,
 #clock {
   padding: 0 9px;
@@ -113,6 +114,7 @@ window#waybar.empty #window {
 }
 
 #pulseaudio:hover,
+#idle_inhibitor:hover,
 #custom-notification:hover,
 #clock:hover {
   background-color: rgba(@base07Rgb@, 0.14);
@@ -156,6 +158,16 @@ window#waybar.empty #window {
 
 #battery.critical:not(.charging) {
   color: @error@;
+}
+
+#idle_inhibitor {
+  color: @softNeutral@;
+  padding: 0 9px;
+}
+
+#idle_inhibitor.activated {
+  color: @primaryAccent@;
+  background-color: rgba(@base07Rgb@, 0.1);
 }
 
 #custom-notification {
