@@ -17,9 +17,9 @@ which lower-level modules to use.
 
 ### Layout
 
-- `modules/hosts/{hugh,markus}.nix` and `modules/hosts/boris/default.nix`:
+- `modules/hosts/{hugh,markus}.nix` and `modules/hosts/{boris,gar}/default.nix`:
   explicit host outputs and host-local system and Home Manager settings.
-  Boris directly imports its private NixOS module `boris/_hardware.nix`.
+  Each NixOS host directly imports its private `_hardware.nix` module.
 - `modules/{terminal,tmux,neovim}/`: feature directories with independent personal
   and exportable Home Manager implementations. The personal terminal files merge
   into one `terminal-personal` module, selected once by the home profile.
@@ -27,8 +27,8 @@ which lower-level modules to use.
   feature definitions, including related platform and user settings together.
 - `modules/nixpkgs.nix`: shared package configuration and ordered overlays.
 - `modules/nix.nix`, `user.nix`: Nix/Determinate and user/Home Manager integration.
-- `modules/system-packages.nix`, `home-profile.nix`, `darwin-desktop.nix`:
-  shared packages, personal profile composition, and macOS desktop policy.
+- `modules/system-packages.nix`, `home-profile.nix`, `darwin-desktop.nix`, `nixos-desktop.nix`:
+  shared packages, personal profile composition, and macOS/NixOS desktop policy.
 - `modules/exports.nix`: the stable `homeManagerModules` public entry points and
   the Darwin host-output option declaration.
 - `home/`: shell, Lua, tmux, Niri, Waybar, Ironbar, SwayNC, and SwayOSD assets; no Nix module wiring.
@@ -67,7 +67,7 @@ nix flake update
 
 **Host Management**:
 - Available Darwin hosts: `hugh`, `markus`
-- Available Linux hosts: `boris` (NixOS Niri workstation)
+- Available Linux hosts: `boris`, `gar` (NixOS Niri workstations)
 - Default host in Makefile: `hugh`
 
 ## Configuration Guidelines
