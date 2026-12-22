@@ -68,6 +68,30 @@ let
           python313Packages = prev.python313Packages.overrideScope rapidfuzzOverride;
         }
       )
+      (
+        _final: prev:
+        prev.lib.optionalAttrs prev.stdenv.hostPlatform.isDarwin {
+          flyctl = prev.flyctl.overrideAttrs (old: {
+            # flyctl 0.5.28 added TestVersionWithoutHostname, which runs
+            # /usr/bin/sandbox-exec and fails inside Nix's macOS build sandbox
+            # (nested sandbox_apply returns EPERM).
+            checkFlags =
+              let
+                existing = old.checkFlags or [ ];
+                skipPrefix = "-skip=";
+                skipFlags = builtins.filter (prev.lib.hasPrefix skipPrefix) existing;
+                otherFlags = builtins.filter (f: !(prev.lib.hasPrefix skipPrefix f)) existing;
+                existingPattern = prev.lib.concatMapStringsSep "|" (prev.lib.removePrefix skipPrefix) skipFlags;
+                combinedPattern =
+                  if existingPattern == "" then
+                    "TestVersionWithoutHostname"
+                  else
+                    "${existingPattern}|TestVersionWithoutHostname";
+              in
+              otherFlags ++ [ "${skipPrefix}${combinedPattern}" ];
+          });
+        }
+      )
     ];
   };
   shared = {
