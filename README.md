@@ -9,7 +9,7 @@ A comprehensive Nix configuration for reproducible development environments acro
 Nix manages system configuration, CLI tools and fonts on both platforms. Linux
 desktop applications use Nix, except Telegram (Flatpak); macOS GUI applications
 use Homebrew casks, with Home Manager retaining their configuration and themes.
-Codex CLI also uses a Homebrew cask on macOS. Alacritty remains in Nix because
+Claude Code also uses a Homebrew cask on macOS. Alacritty remains in Nix because
 its Homebrew cask is disabled. Homebrew formulas are not used.
 
 When switching an existing Mac, launch the migrated apps from `/Applications`.

@@ -33,6 +33,26 @@ die() {
   exit 2
 }
 
+resolve_claude_bin() {
+  case "$CLAUDE_BIN" in
+    */*)
+      [ -x "$CLAUDE_BIN" ] || die "claude binary not executable: $CLAUDE_BIN"
+      resolved_claude_bin="$CLAUDE_BIN"
+      ;;
+    *)
+      if resolved_claude_bin="$(command -v "$CLAUDE_BIN" 2>/dev/null)"; then
+        return 0
+      elif [ -x /opt/homebrew/bin/claude ]; then
+        resolved_claude_bin=/opt/homebrew/bin/claude
+      elif [ -x /usr/local/bin/claude ]; then
+        resolved_claude_bin=/usr/local/bin/claude
+      else
+        die "'$CLAUDE_BIN' not found in PATH (on macOS, install the claude-code@latest Homebrew cask)"
+      fi
+      ;;
+  esac
+}
+
 list_profiles() {
   if [ ! -d "$PROFILES_DIR" ]; then
     printf 'no profiles yet (created on first use in %s)\n' "$PROFILES_DIR"
@@ -104,6 +124,8 @@ case "$profile" in
     ;;
 esac
 
+resolve_claude_bin
+
 config_dir="$PROFILES_DIR/$profile"
 if ! mkdir -p "$config_dir" 2>/dev/null; then
   die "cannot create $config_dir"
@@ -111,4 +133,4 @@ fi
 
 CLAUDE_CONFIG_DIR="$config_dir"
 export CLAUDE_CONFIG_DIR
-exec "$CLAUDE_BIN" "$@"
+exec "$resolved_claude_bin" "$@"

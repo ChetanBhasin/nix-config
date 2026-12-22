@@ -70,11 +70,16 @@ let
           unzip
           gnutar
 
-          claude-code
           antigravity-cli
           antigravity-hub
           antigravity-ide
           (pkgs.callPackage ../packages/ccode.nix { })
+        ]
+        ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+          # macOS uses the Homebrew cask claude-code@latest.
+          claude-code
+        ]
+        ++ [
 
           # Git and Version Control
           git

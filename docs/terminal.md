@@ -332,7 +332,7 @@ Alacritty is configured as a **modern, GPU-accelerated terminal emulator** with:
 - **Copy on select**: Automatic clipboard integration
 
 macOS GUI applications use Homebrew casks while Nix supplies CLI tools and
-Home Manager configuration. Codex CLI also uses a cask on macOS. Alacritty remains
+Home Manager configuration. Claude Code also uses a cask on macOS. Alacritty remains
 Nix-managed because its Homebrew cask is disabled; the Darwin activation still
 copies and signs its app bundle.
 

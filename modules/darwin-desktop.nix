@@ -245,8 +245,10 @@ in
             extraFlags = [ "--force-cleanup" ];
           };
 
-          # GUI applications use casks; Codex is the explicit CLI exception.
+          # GUI applications use casks; Claude Code is the explicit CLI exception.
           casks = [
+            "claude"
+            "claude-code@latest"
             "google-chrome"
             "lens"
             "obsidian"

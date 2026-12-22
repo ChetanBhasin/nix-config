@@ -78,7 +78,7 @@ nix flake update
 3. User-specific packages → `modules/home-profile.nix` with platform conditionals
 4. Linux GUI applications → their feature module or the Linux package lists in `modules/home-profile.nix`
 5. Darwin GUI applications → Homebrew casks in their feature module or `modules/darwin-desktop.nix`; use Nix only when no usable cask exists
-6. CLI tools and fonts stay in Nix on both platforms, except the Codex CLI uses a Homebrew cask on Darwin; do not add Homebrew formulas
+6. CLI tools and fonts stay in Nix on both platforms, except Claude Code (`claude-code@latest`) uses a Homebrew cask on Darwin; do not add Homebrew formulas
 
 **Application State Files**:
 
@@ -114,7 +114,7 @@ responded by building a fresh empty profile and stranding the real one — on
 ## Important Notes
 
 - The configuration is optimized for aarch64-darwin (Apple Silicon)
-- Darwin uses Homebrew casks for GUI applications and the Codex CLI; other CLI tools and fonts stay in Nix, as do Linux applications except Telegram (Flatpak)
+- Darwin uses Homebrew casks for GUI applications and Claude Code (`claude-code@latest`); other CLI tools and fonts stay in Nix, as do Linux applications except Telegram (Flatpak)
 - Alacritty remains Nix-managed on Darwin because its Homebrew cask is disabled
 - Home Manager provides user-level package management across platforms
 - All hosts use zsh as default shell with starship prompt
